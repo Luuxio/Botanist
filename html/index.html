@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Botanist</title>
+	<link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+	<div id="modal" class="modal">
+		<div class="modal-content">
+			<button id="closeModal" class="close">&times;</button> <!-- ← la croix ici -->
+			<h2>Bienvenue !</h2>
+			<p>Join us on November 18 as Fairmont Pacific Rim’s Chef Kate Siegel is joined by celebrated Canadian pastry
+				chefs Kenta Takahashi, Oliver Bernardino, and Lisa Yu for a one-night-only dessert collaboration dinner.
+				<a href="#more-info">Learn more.</a>
+			</p>
+			<img src="../img/modal_bg.jpg" alt="modal bg">
+		</div>
+	</div>
+
+	<header class="hero">
+		<nav class="navbar">
+			<div class="nav-content">
+
+				<!-- Partie gauche -->
+				<a href="#" class="logo">
+					<img src="../img/logo.png" alt="logo" class="logo-navbar" />
+				</a>
+
+				<!-- Partie droite -->
+				<div class="nav-right">
+					<a href="#reservations" class="reservations">Réservations</a>
+					<a href="javascript:void(0);" class="hamburger" onclick="toggleMenu()"> ☰
+					</a>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Section image de fond -->
+	<div class="img-container">
+		<img class="background-img" src="../img/botanist_back.jpg" alt="Image de fond" />
+
+		<!-- Ajout : titre principal au-dessus du logo central -->
+		<h1> Step inside Botanist, a world where day blurs into night, summer into winter, and food and drink are
+			plenty.
+		</h1>
+		<img src="../img/HeroLogo.png" alt="Logo central" class="logo-central" />
+		<!-- Navbar principale -->
+
+		<!-- Menu latéral -->
+		<div id="sideMenu" class="side-menu">
+			<a href="javascript:void(0)" class="close-btn" onclick="toggleMenu()"> ✕
+			</a>
+			<ul>
+				<li><a href="#">Restaurant</a></li>
+				<li><a href="#">Bar</a></li>
+				<li><a href="#">Menus</a></li>
+				<li><a href="#">Private Doing</a></li>
+				<li><a href="#">Our story</a></li>
+				<li><a href="#">What's on</a></li>
+				<li><a href="#">Sustainability</a></li>
+				<li><a href="#">Contact us</a></li>
+				<li><a href="#">Digital Gift Cards</a></li>
+				<li><a href="#">Fairmont Pacific Rim</a></li>
+				<li><a href="#">Reservations</a></li>
+				<li><a href="#">Stay Informed</a></li>
+			</ul>
+			<p>-----------------------------------------------------------------</p>
+			<div class="social-icons"> <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+					<!-- Facebook SVG -->
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#1877F2" viewBox="0 0 24 24">
+						<path
+							d="M22.675 0h-21.35C.594 0 0 .593 0 1.326v21.348C0 23.407.594 24 1.326 24H12.82V14.708h-3.3v-3.622h3.3V8.413c0-3.268 1.992-5.049 4.898-5.049 1.392 0 2.588.103 2.936.15v3.405l-2.016.001c-1.582 0-1.888.751-1.888 1.852v2.431h3.777l-.492 3.622h-3.285V24h6.44c.73 0 1.324-.593 1.324-1.326V1.326C24 .593 23.406 0 22.675 0z" />
+					</svg> </a>
+				<a href="https://www.x.com" target="_blank" aria-label="X / Twitter">
+					<!-- X / Twitter SVG -->
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#1DA1F2" viewBox="0 0 24 24">
+						<path
+							d="M24 4.557a9.835 9.835 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.566-2.005.978-3.127 1.2a4.918 4.918 0 0 0-8.384 4.482C7.69 8.094 4.066 6.13 1.64 3.161a4.822 4.822 0 0 0-.666 2.475c0 1.708.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.229-.616v.062a4.924 4.924 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.224.084 4.928 4.928 0 0 0 4.604 3.417 9.868 9.868 0 0 1-6.102 2.104c-.396 0-.788-.023-1.176-.069a13.933 13.933 0 0 0 7.548 2.212c9.057 0 14.01-7.514 14.01-14.03 0-.213-.005-.425-.014-.636A10.012 10.012 0 0 0 24 4.557z" />
+					</svg>
+				</a>
+				<a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+					<!-- Instagram SVG -->
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#E1306C" viewBox="0 0 24 24">
+						<path
+							d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.92 4.92 0 0 1 1.71 1.11 4.922 4.922 0 0 1 1.11 1.71c.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.922 4.922 0 0 1-1.11 1.71 4.92 4.92 0 0 1-1.71 1.11c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.92 4.92 0 0 1-1.71-1.11 4.922 4.922 0 0 1-1.11-1.71c-.163-.46-.35-1.26-.403-2.43-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.922 4.922 0 0 1 1.11-1.71 4.92 4.92 0 0 1 1.71-1.11c.46-.163 1.26-.35 2.43-.403 1.266-.058 1.646-.07 4.85-.07zm0-2.163C8.756 0 8.333.012 7.052.07 5.775.128 4.885.312 4.078.643a6.918 6.918 0 0 0-2.5 1.64A6.918 6.918 0 0 0 .643 4.078c-.331.807-.515 1.697-.573 2.974C.012 8.333 0 8.756 0 12c0 3.244.012 3.667.07 4.948.058 1.277.242 2.167.573 2.974a6.918 6.918 0 0 0 1.64 2.5 6.918 6.918 0 0 0 2.5 1.64c.807.331 1.697.515 2.974.573C8.333 23.988 8.756 24 12 24s3.667-.012 4.948-.07c1.277-.058 2.167-.242 2.974-.573a6.918 6.918 0 0 0 2.5-1.64 6.918 6.918 0 0 0 1.64-2.5c.331-.807.515-1.697.573-2.974.058-1.281.07-1.704.07-4.948s-.012-3.667-.07-4.948c-.058-1.277-.242-2.167-.573-2.974a6.918 6.918 0 0 0-1.64-2.5A6.918 6.918 0 0 0 19.922.643c-.807-.331-1.697-.515-2.974-.573C15.667.012 15.244 0 12 0z" />
+						<path
+							d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998z" />
+						<circle cx="18.406" cy="5.594" r="1.44" />
+					</svg> </a>
+			</div>
+			<p class="powered">Powered by Moi-même</p>
+		</div>
+
+		<!-- Overlay (fond semi-transparent) -->
+		<div id="overlay" class="menu-overlay" onclick="toggleMenu()"></div>
+	</div>
+
+	<!-- Texte principal -->
+	<div class="intro fade-in">
+		<div class="intro-inside">
+			<p> Botanist celebrates harmony with nature in an environment that is as rich and diverse as the terroir it
+				represents. The experience reflects a new Pacific Northwest, one that has always been here, just waiting
+				to be discovered. This vibrant space features a collection of venues: a Dining Room, Cocktail Bar and
+				Lab, Garden and TASCHEN Library, all inspired by the principles of botany. </p>
+		</div>
+	</div>
+
+	<!-- Deuxième partie -->
+	<section class="second-part fade-in">
+		<div class="side-img">
+			<img src="../img/botanist_second-part.jpg" alt="Image section 2" />
+		</div>
+		<section class="side-text">
+			<h2>A TASTE OF THE PACIFIC NORTHWEST</h2>
+			<p> Botanist offers a dining destination rich in experiences that reflect the vibrant, lush earthiness of
+				the region, from design and décor to cocktails and cuisine. The restaurant is located in one of the
+				world’s most fertile, productive and diverse agricultural regions. </p>
+			<button>VIEW MENUS</button>
+		</section>
+	</section>
+	<section class="split-container fade-in">
+		<div class="split-half">
+			<img src="../img/botanist_section_left-img.jpg" alt="left img" />
+			<div class="text-overlay">
+				<h2>Restaurant</h2>
+				<h4> Executive Chef Hector Laguna’s menus depict the culinary abundance and botany of our region -
+					produce rooted from the soil of the Northwest, sustainably sourced seafood and organic agricultural
+					methods from backyard suppliers. </h4>
+			</div>
+			<button>Learn More</button>
+		</div>
+		<div class="split-half">
+			<img src="../img/botanist_section_right-img.jpg" alt="right img" />
+			<div class="text-overlay">
+				<h2>Bar</h2>
+				<h4> The award-winning Botanist Bar program features a list of sophisticated yet whimsical cocktails
+					alongside chemist-like designs under the direction of Creative Beverage Director Grant Sceney. </h4>
+			</div>
+			<button>Learn More</button>
+		</div>
+	</section>
+
+	<div class="parallax"></div>
+
+	<footer class="site-footer">
+		<div class="footer-content">
+			<p>&copy; 2025 jsp. Tous droits réservés.</p>
+			<ul class="footer-links">
+				<li><a href="#">Accueil</a></li>
+				<li><a href="#">Contact</a></li>
+				<li><a href="#">Mentions légales</a></li>
+			</ul>
+		</div>
+	</footer>
+	<script> function toggleMenu() { const menu = document.getElementById('sideMenu'); const overlay = document.getElementById('overlay'); menu.classList.toggle('active'); overlay.classList.toggle('active'); } </script>
+	<script src="../js/main.js"></script>
+</body>
+
+</html>

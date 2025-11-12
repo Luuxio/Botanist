@@ -1,0 +1,498 @@
+/* ------------------------------ RESET & BASE ------------------------------ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Avantgarde, 'TeX Gyre Adventor', 'URW Gothic L', sans-serif;
+    background-color: #e0cbb2;
+    overflow-x: hidden;
+}
+
+/*------------------------------- MODAL --------------------------------*/
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    width: 600px;
+    height: 700px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.modal-content {
+    position: relative;
+    width: 80%;
+    max-width: 500px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Style de la croix */
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.close:hover {
+    color: red;
+    transform: scale(1.1);
+}
+
+/* ------------------------------ HERO / IMAGE DE FOND ------------------------------ */
+.img-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.logo-central {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: auto;
+    z-index: 1;
+    /* au-dessus du fond */
+    filter: brightness(0) invert(0.9);
+    filter: brightness(0) invert(1) drop-shadow(0 4px 10px rgba(0, 0, 0, 1));
+}
+
+/* Nouveau : style pour le titre ajouté au-dessus du logo central */
+.img-container h1 {
+    font-size: 20px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-style: italic;
+    position: absolute;
+    left: 70%;
+    top: 35%;
+    transform: translateX(-50%);
+    z-index: 2;
+    margin: 0;
+    padding: 0 10px;
+    color: #e7e7e7;
+    text-align: center;
+    font-weight: 200;
+    max-width: 900px;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+/* ------------------------------ NAVBAR ------------------------------ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    padding: 10px 0;
+    z-index: 10;
+}
+
+.background-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.logo-navbar {
+    height: 50px;
+    width: 50px;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* espace entre gauche et droite */
+    padding: 0 40px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* espace entre bouton et hamburger */
+}
+
+.nav-content a.reservations {
+    background-color: white;
+    color: #004232;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-content a.reservations:hover {
+    background-color: rgb(230, 230, 230);
+    color: #004232
+}
+
+/* ------------------------------ MENU BURGER / SIDE MENU ------------------------------ */
+.hamburger {
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.hamburger:hover {
+    color: #004232;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -40%;
+    width: 20%;
+    height: 100vh;
+    /* s'assurer que le menu prend toute la hauteur */
+    background-color: #004232;
+    backdrop-filter: blur(6px);
+    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.2);
+    padding-top: 60px;
+    transition: right 0.4s ease;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    /* permet le scroll si le contenu dépasse */
+    -webkit-overflow-scrolling: touch;
+    /* scroll fluide sur mobile */
+}
+
+.side-menu.active {
+    right: 0;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    margin-left: 20px;
+    gap: 20px;
+}
+
+.side-menu ul li a {
+    color: white;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.side-menu ul li a:hover {
+    color: #0f775d;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    /* espace entre chaque icône */
+    align-items: center;
+}
+
+.social-icons a svg {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.2s ease;
+}
+
+.social-icons a:hover svg {
+    transform: scale(1.2);
+}
+
+.powered {
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 9;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* ------------------------------ EFFET SCROLL (fade-in) ------------------------------ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+    will-change: opacity, transform;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ------------------------------ SECTION INTRO ------------------------------ */
+.intro h3 {
+    text-align: center;
+}
+
+.intro p {
+    padding: 60px;
+    text-align: center;
+    color: #000;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* ------------------------------ DEUXIÈME SECTION ------------------------------ */
+.second-part {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #004232;
+    height: 100vh;
+    flex-wrap: wrap;
+}
+
+.side-img {
+    flex: 1 1 50%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.side-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.side-text {
+    flex: 1 1 50%;
+    padding: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.side-text button {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.side-text button:hover {
+    background-color: white;
+    color: #004232
+}
+
+/* ------------------------------ SECTION SPLIT ------------------------------ */
+.split-container {
+    display: flex;
+    width: 100%;
+    height: 60vh;
+    max-height: 100vh;
+}
+
+.split-half {
+    position: relative;
+    flex: 1 1 50%;
+    height: 100%;
+    overflow: hidden;
+    border: 10px solid grey;
+    transition: filter 1s ease;
+}
+
+.split-half img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    transition: filter 1s ease;
+    transition: transform 1s ease;
+    filter: grayscale(100%);
+}
+
+.split-half:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%);
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.text-overlay {
+    top: 20%;
+    position: absolute;
+    color: white;
+    text-align: left;
+    padding: 20px;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.split-half button {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 20px;
+    margin-top: 300px;
+    margin-left: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.split-half button:hover {
+    background-color: white;
+    color: rgb(0, 0, 0);
+}
+
+/* ------------------------------ FOOTER ------------------------------ */
+.site-footer {
+    margin-top: 10px;
+    color: black;
+    padding: 20px 40px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links li a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-links li a:hover {
+    color: gray;
+}
+
+/* ------------------------------ PARALLAX ------------------------------ */
+.parallax {
+    background-image: url('../img/botanist_back_parralax.jpg');
+    height: 100vh;
+    width: 100%;
+    background-attachment: fixed;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* ------------------------------ RESPONSIVE ------------------------------ */
+@media (max-width: 768px) {
+    .img-container h1 {
+        top: 30%;
+        font-size: clamp(1rem, 4.5vw, 1.6rem);
+        padding: 0 12px;
+    }
+
+    .nav-content {
+        padding: 0 20px;
+    }
+
+    .second-part {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .side-img,
+    .side-text {
+        width: 100%;
+    }
+
+    .parallax {
+        background-attachment: scroll;
+        height: 40vh;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width:770px) {
+    .img-container h1 {
+        top: 15%;
+        left: 50%;
+    }
+}
